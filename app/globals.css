@@ -122,18 +122,30 @@
 
 .dark body {
   background-image:
-    radial-gradient(ellipse at 8% 0%, oklch(0.42 0.16 280 / 18%), transparent 38rem),
-    radial-gradient(ellipse at 92% 18%, oklch(0.42 0.14 220 / 14%), transparent 36rem);
+    radial-gradient(
+      ellipse at 8% 0%,
+      oklch(0.42 0.16 280 / 18%),
+      transparent 38rem
+    ),
+    radial-gradient(
+      ellipse at 92% 18%,
+      oklch(0.42 0.14 220 / 14%),
+      transparent 36rem
+    );
   background-attachment: fixed;
 }
 
 .dark .shadow-sm {
-  box-shadow: 0 8px 26px -18px oklch(0.72 0.16 275 / 55%), 0 2px 8px -5px oklch(0.7 0.13 220 / 35%) !important;
+  box-shadow:
+    0 8px 26px -18px oklch(0.72 0.16 275 / 55%),
+    0 2px 8px -5px oklch(0.7 0.13 220 / 35%) !important;
 }
 
 .dark .shadow-xl,
 .dark .shadow-2xl {
-  box-shadow: 0 24px 64px -32px oklch(0.68 0.18 275 / 46%), 0 10px 28px -18px oklch(0.65 0.14 220 / 34%) !important;
+  box-shadow:
+    0 24px 64px -32px oklch(0.68 0.18 275 / 46%),
+    0 10px 28px -18px oklch(0.65 0.14 220 / 34%) !important;
 }
 
 .brand-button,
@@ -213,7 +225,11 @@ a.bg-gradient-to-r:focus-visible {
 }
 
 .dark [class~='text-slate-400'] {
-  color: color-mix(in oklab, var(--muted-foreground) 76%, transparent) !important;
+  color: color-mix(
+    in oklab,
+    var(--muted-foreground) 76%,
+    transparent
+  ) !important;
 }
 
 .dark [class~='border-slate-100'],
@@ -227,7 +243,11 @@ a.bg-gradient-to-r:focus-visible {
 .dark [class~='bg-indigo-50'],
 .dark [class~='bg-indigo-50/50'],
 .dark [class~='bg-indigo-100'] {
-  background-color: color-mix(in oklab, var(--primary) 16%, var(--card)) !important;
+  background-color: color-mix(
+    in oklab,
+    var(--primary) 16%,
+    var(--card)
+  ) !important;
 }
 
 .dark [class~='text-indigo-600'],
@@ -239,4 +259,22 @@ a.bg-gradient-to-r:focus-visible {
 .dark [class~='hover:bg-slate-50']:hover,
 .dark [class~='hover:bg-slate-100']:hover {
   background-color: var(--accent) !important;
+}
+@media print {
+  @page {
+    size: A4;
+    margin: 10mm;
+  }
+  body {
+    background: white !important;
+  }
+  .receipt-actions {
+    display: none !important;
+  }
+  .receipt-paper {
+    box-shadow: none !important;
+    max-width: none !important;
+    min-height: 0 !important;
+    padding: 0 !important;
+  }
 }
