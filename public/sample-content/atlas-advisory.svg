@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 800" role="img" aria-label="Atlas Advisory website design preview">
+  <defs><linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#ccfbf1"/><stop offset="1" stop-color="#ffffff"/></linearGradient></defs>
+  <rect width="1280" height="800" fill="#e2e8f0"/><rect x="40" y="32" width="1200" height="736" rx="24" fill="url(#bg)"/>
+  <rect x="40" y="32" width="1200" height="58" rx="24" fill="#ffffff"/><circle cx="72" cy="61" r="7" fill="#f87171"/><circle cx="96" cy="61" r="7" fill="#fbbf24"/><circle cx="120" cy="61" r="7" fill="#34d399"/>
+  <rect x="170" y="51" width="180" height="18" rx="9" fill="#0f766e" opacity=".9"/><rect x="840" y="54" width="70" height="12" rx="6" fill="#64748b" opacity=".32"/><rect x="936" y="54" width="70" height="12" rx="6" fill="#64748b" opacity=".32"/><rect x="1032" y="48" width="150" height="26" rx="13" fill="#0f766e"/>
+  <text x="108" y="178" fill="#0f766e" font-family="Arial,sans-serif" font-size="19" font-weight="700" letter-spacing="3">CLARITY FOR WHAT COMES NEXT</text>
+  <text x="108" y="270" fill="#0f172a" font-family="Arial,sans-serif" font-size="56" font-weight="700">Build a stronger business with a stead</text>
+  <text x="108" y="340" fill="#0f172a" font-family="Arial,sans-serif" font-size="56" font-weight="700">ier plan.</text>
+  <text x="108" y="404" fill="#475569" font-family="Arial,sans-serif" font-size="21">Practical guidance for teams navigating a new market, a major decision, </text>
+  <text x="108" y="435" fill="#475569" font-family="Arial,sans-serif" font-size="21">or their next stage of growth.</text>
+  <rect x="108" y="482" width="190" height="52" rx="14" fill="#0f766e"/><text x="137" y="515" fill="#ffffff" font-family="Arial,sans-serif" font-size="16" font-weight="700">Explore the story</text>
+  <rect x="108" y="598" width="1064" height="104" rx="20" fill="#ffffff" opacity=".82"/><rect x="140" y="628" width="220" height="16" rx="8" fill="#0f766e" opacity=".85"/><rect x="140" y="659" width="440" height="10" rx="5" fill="#64748b" opacity=".3"/><rect x="636" y="628" width="220" height="16" rx="8" fill="#64748b" opacity=".24"/><rect x="636" y="659" width="460" height="10" rx="5" fill="#64748b" opacity=".3"/>
+  <rect x="876" y="132" width="276" height="386" rx="24" fill="#0f766e" opacity=".12"/><circle cx="1014" cy="285" r="91" fill="#0f766e" opacity=".22"/><circle cx="1014" cy="285" r="58" fill="#0f766e" opacity=".38"/><rect x="927" y="414" width="174" height="13" rx="6" fill="#0f766e" opacity=".56"/><rect x="950" y="442" width="128" height="9" rx="4" fill="#0f766e" opacity=".28"/>
+</svg>

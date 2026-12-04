@@ -1,5 +1,11 @@
 This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
 
+## Installable app and offline use
+
+WEBCRAFTR includes a web app manifest, install prompt, and service worker. To try installation locally, create and run a production build with `npm run build` and `npm run start`, then open `http://localhost:3000` in a supported browser. For a deployed site, use HTTPS.
+
+Open the site once while online so it can cache the app shell. Previously visited public pages and their same-origin assets can then load offline. Sign-in, account pages, and other server-backed actions still need an internet connection.
+
 ## Getting Started
 
 First, run the development server:
