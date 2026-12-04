@@ -77,6 +77,14 @@ const projectDescriptions = [
   'A sample editorial publication concept with featured stories, topic navigation, author notes, and a comfortable long-form reading layout.',
 ];
 
+const additionalProjects = [
+  { name: 'Cedar & Coast', slug: 'sample-cedar-and-coast', category: 'Travel & Hospitality', title: 'Cedar & Coast — a sample travel website direction', description: 'A sample guesthouse website concept with destination information, room details, seasonal activities, and a direct booking inquiry. Replace the sample copy with accurate property and availability details.', techs: ['Next.js', 'TypeScript', 'Responsive design'] },
+  { name: 'Brightpath Learning', slug: 'sample-brightpath-learning', category: 'Education', title: 'Brightpath Learning — a sample education website direction', description: 'A sample learning platform concept that organizes courses, instructor introductions, learning outcomes, and enrollment information for students comparing their next course.', techs: ['Next.js', 'TypeScript', 'Responsive design'] },
+  { name: 'Common Ground Market', slug: 'sample-common-ground-market', category: 'Retail & Community', title: 'Common Ground Market — a sample retail website direction', description: 'A sample neighborhood market website concept with local maker profiles, product categories, store hours, and clear directions for shoppers planning a visit.', techs: ['Next.js', 'TypeScript', 'Responsive design'] },
+  { name: 'Morrow Architecture', slug: 'sample-morrow-architecture', category: 'Architecture & Design', title: 'Morrow Architecture — a sample studio website direction', description: 'A sample architecture portfolio concept for presenting selected projects, design values, practice information, and the first steps in discussing a commission.', techs: ['Next.js', 'TypeScript', 'Responsive design'] },
+  { name: 'Goodwell Community Care', slug: 'sample-goodwell-community-care', category: 'Community Services', title: 'Goodwell Community Care — a sample service website direction', description: 'A sample community care website concept that explains available support, who can access each service, referral steps, and ways to speak with the team.', techs: ['Next.js', 'TypeScript', 'Responsive design'] },
+];
+
 const blogEntries = [
   {
     title: 'A practical checklist for planning a small business website',
@@ -165,12 +173,28 @@ const pricingEntries = [
   },
 ];
 
+const additionalPricingEntries = [
+  { name: 'Portfolio Website', slug: 'sample-portfolio-website', subtitle: 'A considered home for your work', description: 'A draft package for a creative professional who needs a portfolio, biography, and clear inquiry path. Review scope and pricing before publishing.', pricingType: 'builded', price: 24000, features: ['Portfolio and project pages', 'Biography and services', 'Responsive layout', 'Inquiry form', 'Launch handover'] },
+  { name: 'Care & Updates', slug: 'sample-care-and-updates', subtitle: 'Ongoing help for a healthy website', description: 'A draft monthly support option covering routine content updates, dependency review, and a regular check of the website experience. Confirm service limits before publishing.', pricingType: 'monthly', price: 4500, features: ['Monthly content changes', 'Routine dependency review', 'Uptime check', 'Monthly summary', 'Priority email support'] },
+  { name: 'Growth Website', slug: 'sample-growth-website', subtitle: 'More room for a growing team', description: 'A draft package for a business adding new services, locations, or content. Confirm the page count, integrations, and final scope before publishing.', pricingType: 'builded', price: 52000, features: ['Up to fifteen core pages', 'Content migration planning', 'Lead capture pathways', 'Responsive layout', 'Team training'] },
+  { name: 'Digital Product Discovery', slug: 'sample-digital-product-discovery', subtitle: 'A clear plan before the custom build', description: 'A draft discovery engagement to map product goals, user journeys, technical needs, and a staged delivery plan. Final scope and pricing are agreed after an initial conversation.', pricingType: 'custom', price: 0, customQuote: true, features: ['Stakeholder conversation', 'User journey mapping', 'Feature prioritization', 'Technical outline', 'Delivery roadmap'] },
+];
+
 const testimonialEntries = [
   { name: 'Sample: Amina Rahman', role: 'Owner', company: 'Sample Orchard', location: 'Dhaka, Bangladesh', project: 'Harvest & Hearth website', content: 'Sample draft for review: The new site makes our menu and location much easier to explain. Replace this text with approved feedback from a real customer before publishing.' },
   { name: 'Sample: Daniel Foster', role: 'Founder', company: 'Sample Northstar Studio', location: 'Chattogram, Bangladesh', project: 'Northstar Studio website', content: 'Sample draft for review: The project pages give us a clearer way to introduce our work and invite new conversations. Replace this text with approved feedback from a real customer before publishing.' },
   { name: 'Sample: Farah Islam', role: 'Practice Manager', company: 'Sample Luma Wellness', location: 'Sylhet, Bangladesh', project: 'Luma Wellness website', content: 'Sample draft for review: Visitors can now find our classes and appointment details without having to search through several pages. Replace this text with approved feedback from a real customer before publishing.' },
   { name: 'Sample: Omar Chowdhury', role: 'Managing Partner', company: 'Sample Atlas Advisory', location: 'Dhaka, Bangladesh', project: 'Atlas Advisory website', content: 'Sample draft for review: The service descriptions help prospective clients understand how our team can support them. Replace this text with approved feedback from a real customer before publishing.' },
   { name: 'Sample: Leila Ahmed', role: 'Editor', company: 'Sample Fieldnote Journal', location: 'Rajshahi, Bangladesh', project: 'Fieldnote Journal website', content: 'Sample draft for review: The editorial layout gives our stories more space and makes the topics easier to browse. Replace this text with approved feedback from a real customer before publishing.' },
+];
+
+const additionalTestimonials = [
+  { name: 'Sample: Nadia Karim', role: 'Studio Director', company: 'Sample Cedar & Coast', location: 'Cox’s Bazar, Bangladesh', project: 'Cedar & Coast website', content: 'Sample draft for review: Guests can find the stay details and local travel information in one place. Replace this text with approved feedback from a real customer before publishing.' },
+  { name: 'Sample: Imran Hossain', role: 'Program Lead', company: 'Sample Brightpath Learning', location: 'Dhaka, Bangladesh', project: 'Brightpath Learning website', content: 'Sample draft for review: The course pages make it easier to compare learning paths and understand what each program covers. Replace this text with approved feedback from a real customer before publishing.' },
+  { name: 'Sample: Priya Sen', role: 'Market Coordinator', company: 'Sample Common Ground Market', location: 'Khulna, Bangladesh', project: 'Common Ground Market website', content: 'Sample draft for review: Shoppers can quickly check our maker directory, store hours, and location before visiting. Replace this text with approved feedback from a real customer before publishing.' },
+  { name: 'Sample: Reza Mahmud', role: 'Principal Architect', company: 'Sample Morrow Architecture', location: 'Dhaka, Bangladesh', project: 'Morrow Architecture portfolio', content: 'Sample draft for review: The portfolio gives each project the space to explain its context and design choices. Replace this text with approved feedback from a real customer before publishing.' },
+  { name: 'Sample: Sara Chowdhury', role: 'Community Director', company: 'Sample Goodwell Community Care', location: 'Sylhet, Bangladesh', project: 'Goodwell Community Care website', content: 'Sample draft for review: People can understand our support options and referral process more clearly. Replace this text with approved feedback from a real customer before publishing.' },
+  { name: 'Sample: Tariq Alam', role: 'Independent Designer', company: 'Sample Fieldwork Creative', location: 'Rajshahi, Bangladesh', project: 'Portfolio website', content: 'Sample draft for review: The new portfolio structure helps visitors move from selected work to a project inquiry with less friction. Replace this text with approved feedback from a real customer before publishing.' },
 ];
 
 function escapeXml(value) {
@@ -204,12 +228,41 @@ function makePreview(design) {
 </svg>`;
 }
 
+function publicPricingDescription(description) {
+  return description
+    .replace(/^A draft package for /, 'Sample package for ')
+    .replace(/^A draft monthly support option /, 'Sample monthly support option ')
+    .replace(/^A draft engagement for /, 'Sample custom engagement for ')
+    .replace(/^A draft discovery engagement /, 'Sample discovery engagement ')
+    .replace(/ Review scope and pricing before publishing\./g, '')
+    .replace(
+      / Payment, shipping, and platform requirements must be confirmed before publishing\./g,
+      ' Confirm payment, shipping, and platform requirements before work begins.',
+    )
+    .replace(
+      / Confirm service limits before publishing\./g,
+      ' Agree on service limits before the engagement.',
+    )
+    .replace(
+      / Confirm the page count, integrations, and final scope before publishing\./g,
+      ' Agree on page count, integrations, and final scope before work begins.',
+    );
+}
+
+function testimonialPreview(content) {
+  return content.replace(
+    /^Sample draft for review: (.+) Replace this text with approved feedback from a real customer before publishing\.$/,
+    'Sample preview: $1 This is illustrative copy, not an actual customer statement.',
+  );
+}
+
+const allTestimonials = [...testimonialEntries, ...additionalTestimonials];
 const contentDir = new URL('../public/sample-content/', import.meta.url);
 await mkdir(contentDir, { recursive: true });
 for (const design of designs) {
   await writeFile(new URL(`${design.slug}.svg`, contentDir), makePreview(design));
 }
-for (const [index, entry] of testimonialEntries.entries()) {
+for (const [index, entry] of allTestimonials.entries()) {
   const initials = entry.name.replace('Sample: ', '').split(' ').map((part) => part[0]).join('');
   const colors = ['#4f46e5', '#b45309', '#0f766e', '#be185d', '#334155'];
   const avatar = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 160"><rect width="160" height="160" rx="80" fill="${colors[index]}"/><text x="80" y="98" text-anchor="middle" fill="white" font-family="Arial,sans-serif" font-size="52" font-weight="700">${escapeXml(initials)}</text></svg>`;
@@ -238,7 +291,8 @@ try {
     createdAt: new Date(now.getTime() - (designs.length - index) * 60_000),
     updatedAt: now,
   }));
-  const projects = designs.map((design, index) => ({
+  const projects = [
+    ...designs.map((design, index) => ({
     name: design.name,
     slug: `sample-${design.slug}`,
     images: [`/sample-content/${design.slug}.svg`],
@@ -249,11 +303,24 @@ try {
     category: design.category,
     client: 'Sample catalog entry',
     featured: index === 0,
-    status: 'draft',
+    status: 'published',
     order: index + 1,
     createdAt: now,
     updatedAt: now,
-  }));
+    })),
+    ...additionalProjects.map((entry, index) => ({
+      ...entry,
+      shortTitle: `${entry.category} website concept`,
+      images: [`/sample-content/${designs[index].slug}.svg`],
+      techs: entry.techs,
+      client: 'Sample catalog entry',
+      featured: false,
+      status: 'published',
+      order: designs.length + index + 1,
+      createdAt: now,
+      updatedAt: now,
+    })),
+  ];
   const blogs = blogEntries.map((entry, index) => ({
     ...entry,
     slug: `sample-${['small-business-website-checklist', 'trustworthy-website', 'website-images', 'calls-to-action', 'website-after-launch'][index]}`,
@@ -261,16 +328,18 @@ try {
     author: 'WEBCRAFTR Editorial Team',
     authorImage: '',
     createdBy: admin._id,
-    status: 'draft',
+    status: 'published',
     isFeatured: false,
     seo: { metaTitle: '', metaDescription: '', keywords: entry.tags },
     views: 0,
-    publishedAt: null,
+    publishedAt: now,
     createdAt: now,
     updatedAt: now,
   }));
-  const pricing = pricingEntries.map((entry, index) => ({
+  const pricing = [...pricingEntries, ...additionalPricingEntries].map((entry, index) => ({
     ...entry,
+    name: `Sample: ${entry.name}`,
+    description: publicPricingDescription(entry.description),
     currency: 'BDT',
     yearlyDiscount: 0,
     minUsers: 1,
@@ -281,13 +350,14 @@ try {
     buttonLink: '/request',
     highlighted: false,
     popular: false,
-    status: 'draft',
+    status: 'published',
     order: index + 1,
     createdAt: now,
     updatedAt: now,
   }));
-  const testimonials = testimonialEntries.map((entry, index) => ({
+  const testimonials = allTestimonials.map((entry, index) => ({
     ...entry,
+    content: testimonialPreview(entry.content),
     slug: `sample-client-feedback-${index + 1}`,
     avatar: `/sample-content/sample-client-${index + 1}.svg`,
     projectLink: '',
@@ -295,19 +365,24 @@ try {
     rating: 5,
     featured: false,
     verified: false,
-    status: 'draft',
+    status: 'published',
     order: index + 1,
     createdAt: now,
     updatedAt: now,
   }));
 
   const collections = [
-    ['templates', templates, (entry) => ({ tags: `catalog-sample-${entry.projectName.toLowerCase().replace(/[^a-z0-9]+/g, '-')}` })],
+    ['templates', templates, (entry) => ({ tags: entry.tags.find((tag) => tag.startsWith('catalog-sample-')) })],
     ['projects', projects, (entry) => ({ slug: entry.slug })],
     ['blogs', blogs, (entry) => ({ slug: entry.slug })],
     ['pricings', pricing, (entry) => ({ slug: entry.slug })],
     ['testimonials', testimonials, (entry) => ({ slug: entry.slug })],
   ];
+  // Remove a duplicate Harvest sample created by an earlier name-based seed key.
+  await db.collection('templates').deleteOne({
+    projectName: 'Harvest & Hearth',
+    tags: 'catalog-sample-harvest-hearth',
+  });
   const results = [];
   for (const [collectionName, entries, getFilter] of collections) {
     const collection = db.collection(collectionName);
@@ -321,8 +396,46 @@ try {
     const result = await collection.bulkWrite(operations, { ordered: true });
     results.push(`${collectionName}: ${result.upsertedCount} inserted, ${operations.length - result.upsertedCount} already present`);
   }
+  await db.collection('projects').updateMany(
+    { slug: { $in: projects.map((entry) => entry.slug) } },
+    { $set: { status: 'published' } },
+  );
+  await db.collection('pricings').bulkWrite(
+    pricing.map((entry) => ({
+      updateOne: {
+        filter: { slug: entry.slug },
+        update: {
+          $set: {
+            name: entry.name,
+            description: entry.description,
+            status: 'published',
+          },
+        },
+      },
+    })),
+  );
+  await db.collection('testimonials').bulkWrite(
+    testimonials.map((entry) => ({
+      updateOne: {
+        filter: { slug: entry.slug },
+        update: {
+          $set: { content: entry.content, status: 'published' },
+        },
+      },
+    })),
+  );
+  await db.collection('blogs').bulkWrite(
+    blogs.map((entry) => ({
+      updateOne: {
+        filter: { slug: entry.slug },
+        update: {
+          $set: { status: 'published', publishedAt: entry.publishedAt },
+        },
+      },
+    })),
+  );
   for (const result of results) console.log(result);
-  console.log('Sample templates are active. Sample projects, blogs, pricing, and testimonials are drafts for review.');
+  console.log('Sample templates, projects, pricing, blogs, and testimonials are public.');
 } finally {
   await mongoose.disconnect();
 }

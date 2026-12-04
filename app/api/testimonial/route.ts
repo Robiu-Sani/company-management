@@ -1,6 +1,8 @@
 import { NextRequest, NextResponse } from 'next/server';
 import dbConnect from '@/app/lib/connectDB';
 import Testimonial from '@/app/models/Testimonial';
+import User from '@/app/models/user';
+import { authenticate } from '@/app/utils/auth';
 
 const createSlug = (value: string) =>
   value
@@ -15,6 +17,12 @@ export async function GET(request: NextRequest) {
 
     const { searchParams } = new URL(request.url);
 
+    const auth = await authenticate(request);
+    const viewer = auth
+      ? await User.findById(auth.sub).select('role isActive').lean()
+      : null;
+    const isAdmin = Boolean(viewer?.isActive && viewer.role === 'admin');
+
     const search = searchParams.get('search') || '';
     const status = searchParams.get('status') || '';
     const rating = searchParams.get('rating');
@@ -27,6 +35,7 @@ export async function GET(request: NextRequest) {
     );
 
     const filter: Record<string, unknown> = {};
+    if (!isAdmin) filter.status = 'published';
 
     if (search) {
       filter.$or = [
@@ -38,7 +47,7 @@ export async function GET(request: NextRequest) {
       ];
     }
 
-    if (['draft', 'published'].includes(status)) {
+    if (isAdmin && ['draft', 'published'].includes(status)) {
       filter.status = status;
     }
 
@@ -98,6 +107,17 @@ export async function GET(request: NextRequest) {
 export async function POST(request: NextRequest) {
   try {
     await dbConnect();
+
+    const auth = await authenticate(request);
+    const admin = auth
+      ? await User.findById(auth.sub).select('role isActive').lean()
+      : null;
+    if (!admin?.isActive || admin.role !== 'admin') {
+      return NextResponse.json(
+        { success: false, message: 'Admin access required.' },
+        { status: auth ? 403 : 401 },
+      );
+    }
 
     const body = await request.json();
 

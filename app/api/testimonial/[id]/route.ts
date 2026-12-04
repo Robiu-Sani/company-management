@@ -2,6 +2,8 @@ import { NextRequest, NextResponse } from 'next/server';
 import mongoose from 'mongoose';
 import dbConnect from '@/app/lib/connectDB';
 import Testimonial from '@/app/models/Testimonial';
+import User from '@/app/models/user';
+import { authenticate } from '@/app/utils/auth';
 
 type Context = {
   params: Promise<{ id: string }>;
@@ -37,6 +39,11 @@ export async function GET(request: NextRequest, { params }: Context) {
     await dbConnect();
 
     const { id } = await params;
+    const auth = await authenticate(request);
+    const viewer = auth
+      ? await User.findById(auth.sub).select('role isActive').lean()
+      : null;
+    const isAdmin = Boolean(viewer?.isActive && viewer.role === 'admin');
 
     if (!mongoose.Types.ObjectId.isValid(id)) {
       return NextResponse.json(
@@ -48,6 +55,13 @@ export async function GET(request: NextRequest, { params }: Context) {
     const testimonial = await Testimonial.findById(id).lean();
 
     if (!testimonial) {
+      return NextResponse.json(
+        { success: false, message: 'Testimonial not found' },
+        { status: 404 },
+      );
+    }
+
+    if (testimonial.status !== 'published' && !isAdmin) {
       return NextResponse.json(
         { success: false, message: 'Testimonial not found' },
         { status: 404 },
@@ -72,6 +86,17 @@ export async function GET(request: NextRequest, { params }: Context) {
 export async function PATCH(request: NextRequest, { params }: Context) {
   try {
     await dbConnect();
+
+    const auth = await authenticate(request);
+    const admin = auth
+      ? await User.findById(auth.sub).select('role isActive').lean()
+      : null;
+    if (!admin?.isActive || admin.role !== 'admin') {
+      return NextResponse.json(
+        { success: false, message: 'Admin access required.' },
+        { status: auth ? 403 : 401 },
+      );
+    }
 
     const { id } = await params;
 
@@ -213,6 +238,17 @@ export async function PATCH(request: NextRequest, { params }: Context) {
 export async function DELETE(request: NextRequest, { params }: Context) {
   try {
     await dbConnect();
+
+    const auth = await authenticate(request);
+    const admin = auth
+      ? await User.findById(auth.sub).select('role isActive').lean()
+      : null;
+    if (!admin?.isActive || admin.role !== 'admin') {
+      return NextResponse.json(
+        { success: false, message: 'Admin access required.' },
+        { status: auth ? 403 : 401 },
+      );
+    }
 
     const { id } = await params;
 

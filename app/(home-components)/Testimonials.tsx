@@ -1,17 +1,13 @@
-/* eslint-disable @next/next/no-img-element */
 'use client';
 
-import { useCallback, useEffect, useState } from 'react';
+import { useEffect, useState } from 'react';
 import Link from 'next/link';
 import {
   ArrowLeft,
   ArrowRight,
   ArrowUpRight,
   BadgeCheck,
-  MapPin,
   MessageSquareQuote,
-  RefreshCw,
-  Sparkles,
   Star,
 } from 'lucide-react';
 
@@ -26,9 +22,14 @@ type Testimonial = {
   project?: string;
   location?: string;
   verified?: boolean;
-  featured?: boolean;
 };
-const pageSize = 3;
+
+type ApiResponse = {
+  success: boolean;
+  data: Testimonial[];
+  pagination?: { total: number; page: number; totalPages: number };
+  message?: string;
+};
 
 export default function Testimonials() {
   const [items, setItems] = useState<Testimonial[]>([]);
@@ -38,317 +39,196 @@ export default function Testimonials() {
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState('');
 
-  const load = useCallback(async () => {
-    setLoading(true);
-    setError('');
-    try {
-      const response = await fetch(
-        `/api/testimonial?status=published&page=${page}&limit=${pageSize}`,
-        { cache: 'no-store' },
-      );
-      const result = await response.json();
-      if (!response.ok || !result.success)
-        throw new Error(result.message || 'Testimonials could not be loaded.');
-      setItems(result.data || []);
-      setTotal(result.pagination?.total || 0);
-      setPages(Math.max(1, result.pagination?.totalPages || 1));
-    } catch (issue) {
-      setItems([]);
-      setError(
-        issue instanceof Error
-          ? issue.message
-          : 'Testimonials could not be loaded.',
-      );
-    } finally {
-      setLoading(false);
-    }
-  }, [page]);
-
   useEffect(() => {
-    void load();
-  }, [load]);
+    const controller = new AbortController();
+
+    async function loadTestimonials() {
+      setLoading(true);
+      setError('');
+      try {
+        const response = await fetch(
+          `/api/testimonial?status=published&page=${page}&limit=3`,
+          { cache: 'no-store', signal: controller.signal },
+        );
+        const result = (await response.json()) as ApiResponse;
+        if (!response.ok || !result.success) {
+          throw new Error(result.message || 'Testimonials could not be loaded.');
+        }
+        setItems(Array.isArray(result.data) ? result.data : []);
+        setTotal(result.pagination?.total ?? 0);
+        setPages(Math.max(1, result.pagination?.totalPages ?? 1));
+      } catch (loadError) {
+        if (loadError instanceof Error && loadError.name === 'AbortError') return;
+        setError(
+          loadError instanceof Error
+            ? loadError.message
+            : 'Testimonials could not be loaded.',
+        );
+      } finally {
+        if (!controller.signal.aborted) setLoading(false);
+      }
+    }
+
+    void loadTestimonials();
+    return () => controller.abort();
+  }, [page]);
 
   return (
     <section
-      aria-labelledby="home-testimonials-title"
-      className="bg-muted/25 relative isolate overflow-hidden py-16 sm:py-20 lg:py-24"
+      aria-labelledby="testimonials-heading"
+      className="relative isolate overflow-hidden bg-background py-20 text-foreground sm:py-24"
     >
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute top-10 -left-40 -z-10 size-96 rounded-full bg-indigo-500/5 blur-[120px]"
+        className="pointer-events-none absolute -left-40 top-16 -z-10 h-96 w-96 rounded-full bg-primary/8 blur-3xl"
       />
-      <div
-        aria-hidden="true"
-        className="bg-primary/5 pointer-events-none absolute -right-40 bottom-0 -z-10 size-96 rounded-full blur-[120px]"
-      />
-      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        <header className="flex flex-col justify-between gap-5 sm:flex-row sm:items-end">
-          <div className="max-w-2xl">
-            <span className="bg-card text-primary inline-flex items-center gap-2 rounded-full border px-3.5 py-2 text-xs font-semibold">
-              <MessageSquareQuote className="size-3.5" />
-              Client experiences
-            </span>
-            <h2
-              id="home-testimonials-title"
-              className="mt-5 text-3xl font-semibold tracking-tight sm:text-4xl lg:text-5xl"
-            >
-              Words from the people
-              <br className="hidden sm:block" />{' '}
-              <span className="text-primary">we’ve worked with.</span>
-            </h2>
-            <p className="text-muted-foreground mt-4 max-w-xl text-sm leading-7 sm:text-base">
-              Real feedback shared by clients about their projects and
-              experience.
-            </p>
+      <div className="mx-auto grid max-w-7xl gap-12 px-5 sm:px-8 lg:grid-cols-12 lg:gap-10">
+        <aside className="flex flex-col items-start lg:col-span-4 lg:sticky lg:top-28 lg:self-start">
+          <div className="mb-8 inline-flex items-center gap-2 rounded-full border border-border bg-card px-3.5 py-2 text-xs font-semibold uppercase tracking-[0.16em] text-muted-foreground">
+            <MessageSquareQuote aria-hidden="true" className="size-4 text-primary" />
+            From our clients
           </div>
-          <div className="bg-card flex items-center gap-2 self-start rounded-xl border px-3 py-2 sm:self-auto">
-            <Sparkles className="size-4 text-amber-500" />
-            <span className="text-xs font-medium">
-              {loading
-                ? 'Loading client stories'
-                : `${total} ${total === 1 ? 'published story' : 'published stories'}`}
+          <h2
+            id="testimonials-heading"
+            className="max-w-md text-4xl font-semibold leading-[1.08] tracking-[-0.045em] sm:text-5xl"
+          >
+            Good work feels even better <span className="text-primary">together.</span>
+          </h2>
+          <p className="mt-5 max-w-sm text-base leading-7 text-muted-foreground">
+            A few notes from the people who trusted us with their next big idea.
+          </p>
+
+          <div className="mt-9 flex items-center gap-4 border-l-2 border-primary/40 py-1 pl-4">
+            <span className="text-3xl font-semibold tracking-tight">{total}</span>
+            <span className="max-w-28 text-sm leading-5 text-muted-foreground">
+              published client stories
             </span>
           </div>
-        </header>
 
-        {error && (
-          <div
-            role="alert"
-            className="border-destructive/25 bg-destructive/5 text-destructive mt-8 flex flex-wrap items-center justify-between gap-3 rounded-2xl border p-4 text-sm"
-          >
-            <span>{error}</span>
-            <button
-              onClick={() => void load()}
-              className="border-destructive/20 inline-flex h-9 items-center gap-2 rounded-lg border px-3"
-            >
-              <RefreshCw className="size-3.5" />
-              Try again
-            </button>
-          </div>
-        )}
-
-        {loading ? (
-          <div className="mt-9 grid gap-4 lg:grid-cols-3">
-            {Array.from({ length: 3 }, (_, index) => (
-              <div
-                key={index}
-                className={`bg-card h-72 animate-pulse rounded-3xl border ${index === 0 ? 'lg:col-span-2' : ''}`}
-              />
-            ))}
-          </div>
-        ) : items.length ? (
-          <div
-            aria-live="polite"
-            className="mt-9 grid items-stretch gap-4 lg:grid-cols-3"
-          >
-            {items.map((item, index) => (
-              <TestimonialCard
-                key={item._id}
-                testimonial={item}
-                featured={index === 0}
-              />
-            ))}
-          </div>
-        ) : (
-          !error && (
-            <div className="bg-card mt-9 rounded-3xl border border-dashed px-5 py-14 text-center">
-              <MessageSquareQuote className="text-muted-foreground/40 mx-auto size-9" />
-              <h3 className="mt-3 text-lg font-semibold">
-                Client stories are on the way
-              </h3>
-              <p className="text-muted-foreground mt-1 text-sm">
-                Published testimonials will appear here.
-              </p>
-            </div>
-          )
-        )}
-
-        {!loading && !error && pages > 1 && (
-          <nav
-            aria-label="Testimonial pages"
-            className="bg-card mt-6 flex flex-col gap-3 rounded-2xl border p-3 sm:flex-row sm:items-center sm:justify-between"
-          >
-            <p className="text-muted-foreground px-2 text-xs">
-              Page {page} of {pages} <span className="mx-1">·</span> Showing{' '}
-              {Math.min((page - 1) * pageSize + 1, total)}–
-              {Math.min(page * pageSize, total)} of {total}
-            </p>
-            <div className="flex items-center justify-between gap-3 sm:justify-end">
-              <button
-                onClick={() => setPage((value) => value - 1)}
-                disabled={page <= 1}
-                className="hover:bg-muted inline-flex h-10 items-center gap-2 rounded-xl border px-3 text-xs font-semibold transition disabled:opacity-40"
-              >
-                <ArrowLeft className="size-4" />
-                Previous
-              </button>
-              <div
-                className="flex items-center gap-1.5"
-                aria-label={`Page ${page} of ${pages}`}
-              >
-                {Array.from({ length: pages }, (_, index) => (
-                  <button
-                    key={index}
-                    onClick={() => setPage(index + 1)}
-                    aria-label={`Go to testimonial page ${index + 1}`}
-                    aria-current={page === index + 1 ? 'page' : undefined}
-                    className={`size-2.5 rounded-full transition ${page === index + 1 ? 'bg-primary ring-primary/10 ring-4' : 'bg-muted-foreground/25 hover:bg-primary/50'}`}
-                  />
-                ))}
-              </div>
-              <button
-                onClick={() => setPage((value) => value + 1)}
-                disabled={page >= pages}
-                className="bg-primary text-primary-foreground hover:bg-primary/90 inline-flex h-10 items-center gap-2 rounded-xl px-3 text-xs font-semibold transition disabled:opacity-40"
-              >
-                Next
-                <ArrowRight className="size-4" />
-              </button>
-            </div>
-          </nav>
-        )}
-
-        <div className="bg-card mt-9 flex flex-col items-center justify-between gap-4 rounded-3xl border p-5 sm:flex-row sm:px-7">
-          <div>
-            <h3 className="font-semibold">
-              Have a project you’re excited about?
-            </h3>
-            <p className="text-muted-foreground mt-1 text-sm">
-              Let’s talk about what you want to build.
-            </p>
-          </div>
           <Link
             href="/request"
-            className="bg-primary text-primary-foreground inline-flex h-10 items-center gap-2 rounded-xl px-4 text-sm font-semibold"
+            className="group mt-9 inline-flex items-center gap-2 rounded-full bg-primary px-5 py-3 text-sm font-semibold text-primary-foreground transition-transform hover:-translate-y-0.5"
           >
-            Start a project <ArrowUpRight className="size-4" />
+            Start your project
+            <ArrowUpRight aria-hidden="true" className="size-4 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
           </Link>
+        </aside>
+
+        <div className="min-w-0 lg:col-span-8">
+          <div className="mb-5 flex items-center justify-between border-b border-border pb-4">
+            <p className="text-sm font-medium text-muted-foreground">Client perspectives</p>
+            <span className="font-mono text-xs text-muted-foreground">
+              {loading ? '…' : `${items.length ? (page - 1) * 3 + 1 : 0}—${Math.min(page * 3, total)} / ${total}`}
+            </span>
+          </div>
+
+          {error && (
+            <div role="alert" className="rounded-2xl border border-destructive/30 bg-destructive/5 p-5 text-sm text-destructive">
+              {error}
+            </div>
+          )}
+
+          {!error && loading && (
+            <div className="grid gap-4 sm:grid-cols-2">
+              {[0, 1, 2].map((item) => (
+                <div key={item} className={`${item === 0 ? 'sm:col-span-2' : ''} h-56 animate-pulse rounded-3xl border border-border bg-muted/50`} />
+              ))}
+            </div>
+          )}
+
+          {!loading && !error && items.length === 0 && (
+            <div className="rounded-3xl border border-dashed border-border bg-card p-10 text-center">
+              <MessageSquareQuote aria-hidden="true" className="mx-auto size-8 text-primary" />
+              <p className="mt-4 font-medium">New stories are on the way.</p>
+              <p className="mt-1 text-sm text-muted-foreground">Check back soon to hear from our clients.</p>
+            </div>
+          )}
+
+          {!loading && !error && items.length > 0 && (
+            <>
+              <p className="mb-4 rounded-xl border border-primary/15 bg-primary/5 px-4 py-3 text-xs leading-5 text-muted-foreground">
+                Sample entries are illustrative placeholders, not actual client endorsements.
+              </p>
+              <div className="grid gap-4 sm:grid-cols-2">
+                {items.map((item, index) => {
+                  const featured = index === 0;
+                  const cardTheme = featured
+                    ? 'border-primary/20 bg-primary text-primary-foreground'
+                    : 'border-border bg-card text-card-foreground';
+                  const mutedTheme = featured ? 'text-primary-foreground/70' : 'text-muted-foreground';
+
+                  return (
+                    <article
+                      key={item._id}
+                      className={`${featured ? 'sm:col-span-2 sm:p-8' : 'p-6'} relative flex min-h-64 flex-col overflow-hidden rounded-3xl border p-6 transition-transform duration-300 hover:-translate-y-1 ${cardTheme}`}
+                    >
+                      <span aria-hidden="true" className={`pointer-events-none absolute right-6 top-3 font-serif text-8xl leading-none ${featured ? 'text-primary-foreground/10' : 'text-primary/10'}`}>
+                        “
+                      </span>
+                      {item.project && (
+                        <span className={`relative z-10 mb-5 w-fit rounded-full border px-3 py-1 text-xs font-medium ${featured ? 'border-primary-foreground/20 bg-primary-foreground/10' : 'border-border bg-muted/50 text-muted-foreground'}`}>
+                          {item.project}
+                        </span>
+                      )}
+                      <div aria-label={`${item.rating} out of 5 stars`} className={`relative z-10 mb-4 flex gap-1 ${featured ? 'text-primary-foreground' : 'text-primary'}`}>
+                        {Array.from({ length: Math.max(0, Math.min(5, item.rating || 0)) }, (_, star) => (
+                          <Star key={star} aria-hidden="true" className="size-3.5 fill-current" />
+                        ))}
+                      </div>
+                      <blockquote className={`relative z-10 max-w-2xl text-base leading-7 ${featured ? 'sm:text-lg sm:leading-8' : ''}`}>
+                        “{item.content}”
+                      </blockquote>
+                      <footer className={`relative z-10 mt-auto flex items-center gap-3 border-t pt-5 ${featured ? 'border-primary-foreground/20' : 'border-border'}`}>
+                        {item.avatar ? (
+                          // eslint-disable-next-line @next/next/no-img-element
+                          <img src={item.avatar} alt="" className="size-11 rounded-full object-cover ring-2 ring-background/20" />
+                        ) : (
+                          <span aria-hidden="true" className={`flex size-11 shrink-0 items-center justify-center rounded-full text-sm font-semibold ${featured ? 'bg-primary-foreground/15' : 'bg-muted text-primary'}`}>
+                            {item.name.trim().charAt(0).toUpperCase()}
+                          </span>
+                        )}
+                        <div className="min-w-0">
+                          <p className="flex items-center gap-1.5 text-sm font-semibold">
+                            <span className="truncate">{item.name}</span>
+                            {item.verified && <BadgeCheck aria-label="Verified" className="size-4 shrink-0 text-primary" />}
+                          </p>
+                          <p className={`truncate text-xs ${mutedTheme}`}>
+                            {[item.role, item.company, item.location].filter(Boolean).join(' · ')}
+                          </p>
+                        </div>
+                      </footer>
+                    </article>
+                  );
+                })}
+              </div>
+
+              {pages > 1 && (
+                <nav aria-label="Testimonial pages" className="mt-6 flex items-center justify-end gap-2">
+                  <button
+                    type="button"
+                    aria-label="Previous testimonials"
+                    disabled={page <= 1}
+                    onClick={() => setPage((current) => Math.max(1, current - 1))}
+                    className="flex size-10 items-center justify-center rounded-full border border-border bg-card transition hover:bg-muted disabled:cursor-not-allowed disabled:opacity-40"
+                  >
+                    <ArrowLeft aria-hidden="true" className="size-4" />
+                  </button>
+                  <span className="px-2 text-sm tabular-nums text-muted-foreground">{page} / {pages}</span>
+                  <button
+                    type="button"
+                    aria-label="Next testimonials"
+                    disabled={page >= pages}
+                    onClick={() => setPage((current) => Math.min(pages, current + 1))}
+                    className="flex size-10 items-center justify-center rounded-full border border-border bg-card transition hover:bg-muted disabled:cursor-not-allowed disabled:opacity-40"
+                  >
+                    <ArrowRight aria-hidden="true" className="size-4" />
+                  </button>
+                </nav>
+              )}
+            </>
+          )}
         </div>
       </div>
     </section>
-  );
-}
-
-function TestimonialCard({
-  testimonial,
-  featured,
-}: {
-  testimonial: Testimonial;
-  featured: boolean;
-}) {
-  const initials =
-    testimonial.name
-      .trim()
-      .split(/\s+/)
-      .slice(0, 2)
-      .map((part) => part[0])
-      .join('')
-      .toUpperCase() || 'C';
-  const stars = Math.max(1, Math.min(5, Number(testimonial.rating) || 5));
-  return (
-    <article
-      className={`relative flex h-full flex-col overflow-hidden rounded-3xl border p-5 shadow-sm sm:p-6 ${featured ? 'border-indigo-300/30 bg-gradient-to-br from-indigo-600 via-blue-600 to-cyan-500 text-white shadow-xl shadow-indigo-500/25 lg:col-span-2 lg:p-8' : 'bg-card'}`}
-    >
-      {featured && (
-        <>
-          <div
-            aria-hidden="true"
-            className="pointer-events-none absolute -top-24 -right-20 size-72 rounded-full border border-white/10"
-          />
-          <div
-            aria-hidden="true"
-            className="pointer-events-none absolute -top-10 -right-5 size-48 rounded-full border border-white/10"
-          />
-        </>
-      )}
-      <div className="relative flex items-center justify-between gap-3">
-        <span
-          className={`inline-flex items-center gap-2 rounded-full border px-3 py-1.5 text-[10px] font-semibold tracking-wider uppercase ${featured ? 'border-white/15 bg-white/[0.06] text-white/75' : 'bg-muted/50 text-muted-foreground'}`}
-        >
-          <span
-            className={`size-1.5 rounded-full ${featured ? 'bg-emerald-300' : 'bg-primary/60'}`}
-          />
-          {testimonial.project || 'Client story'}
-        </span>
-        {testimonial.verified && (
-          <span
-            className={`inline-flex items-center gap-1 text-[10px] font-medium ${featured ? 'text-emerald-200' : 'text-emerald-700'}`}
-          >
-            <BadgeCheck className="size-3.5" />
-            Verified
-          </span>
-        )}
-      </div>
-      <div
-        className="relative mt-6 flex items-center gap-1"
-        aria-label={`${stars} out of 5 stars`}
-      >
-        {Array.from({ length: stars }, (_, index) => (
-          <Star key={index} className="size-4 fill-amber-400 text-amber-400" />
-        ))}
-        <span
-          className={`ml-1 text-xs ${featured ? 'text-white/60' : 'text-muted-foreground'}`}
-        >
-          {stars}.0
-        </span>
-      </div>
-      <blockquote
-        className={`relative mt-4 flex-1 text-base leading-7 ${featured ? 'font-medium sm:text-xl sm:leading-8' : 'text-muted-foreground'}`}
-      >
-        <span
-          aria-hidden="true"
-          className={`mr-1 font-serif text-2xl ${featured ? 'text-cyan-200' : 'text-primary'}`}
-        >
-          “
-        </span>
-        {testimonial.content}
-        <span
-          aria-hidden="true"
-          className={`ml-1 font-serif text-2xl ${featured ? 'text-cyan-200' : 'text-primary'}`}
-        >
-          ”
-        </span>
-      </blockquote>
-      <footer
-        className={`relative mt-6 flex items-center gap-3 border-t pt-5 ${featured ? 'border-white/15' : 'border-border'}`}
-      >
-        {testimonial.avatar ? (
-          <img
-            src={testimonial.avatar}
-            alt=""
-            loading="lazy"
-            className={`size-11 shrink-0 rounded-full object-cover ${featured ? 'ring-2 ring-white/20' : 'ring-border ring-1'}`}
-          />
-        ) : (
-          <span
-            className={`grid size-11 shrink-0 place-items-center rounded-full text-sm font-bold ${featured ? 'bg-white/10 text-white ring-2 ring-white/15' : 'bg-primary/10 text-primary'}`}
-          >
-            {initials}
-          </span>
-        )}
-        <div className="min-w-0 flex-1">
-          <p
-            className={`truncate text-sm font-semibold ${featured ? 'text-white' : 'text-foreground'}`}
-          >
-            {testimonial.name}
-          </p>
-          <p
-            className={`mt-0.5 truncate text-xs ${featured ? 'text-white/60' : 'text-muted-foreground'}`}
-          >
-            {[testimonial.role, testimonial.company]
-              .filter(Boolean)
-              .join(' · ') || 'Client'}
-          </p>
-        </div>
-        {testimonial.location && (
-          <span
-            className={`hidden shrink-0 items-center gap-1 text-[10px] sm:inline-flex ${featured ? 'text-white/55' : 'text-muted-foreground'}`}
-          >
-            <MapPin className="size-3" />
-            {testimonial.location}
-          </span>
-        )}
-      </footer>
-    </article>
   );
 }
