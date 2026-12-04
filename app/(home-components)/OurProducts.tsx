@@ -149,7 +149,7 @@ export default function OurProducts() {
               {visibleProjects.map((project, index) => (
                 <article
                   key={`${project._id}-${start}-${index}`}
-                  className="group animate-in fade-in slide-in-from-right-4 overflow-hidden rounded-3xl border border-slate-200/80 bg-white shadow-sm transition duration-500 hover:-translate-y-1 hover:shadow-xl"
+                  className="group animate-in fade-in slide-in-from-left-4 duration-700 ease-out overflow-hidden rounded-3xl border border-slate-200/80 bg-white shadow-sm transition duration-500 hover:-translate-y-1 hover:shadow-xl"
                 >
                   <Link
                     href={`/projects/${project.slug}`}
